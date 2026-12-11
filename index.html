@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APPLE STORE — Rasmiy Premium Do‘kon | Asaka</title>
+    <!-- Google Fonts: Inter (Apple San Francisco ga eng yaqin shrift) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome ikonkalari -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="brand-logo">
+                <i class="fab fa-apple"></i>
+                <span>APPLE STORE</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a>
+                <a href="#products" class="nav-link" data-i18n="nav_products">Mahsulotlar</a>
+                <a href="#about" class="nav-link" data-i18n="nav_about">Biz haqimizda</a>
+                <a href="#location" class="nav-link" data-i18n="nav_location">Manzil</a>
+                <a href="#contact" class="nav-link" data-i18n="nav_contact">Aloqa</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Til tanlash -->
+                <select id="langSelector" class="lang-select" aria-label="Language">
+                    <option value="uz">🇺🇿 UZ</option>
+                    <option value="ru">🇷🇺 RU</option>
+                    <option value="en">🇬🇧 EN</option>
+                </select>
+
+                <!-- Dark / Light Mode tugmasi -->
+                <button id="themeToggle" class="icon-btn" title="Mavzuni o'zgartirish" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <!-- Savatcha tugmasi -->
+                <button id="cartBtn" class="icon-btn cart-btn" aria-label="Shopping Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+
+                <!-- Login / Register tugmasi -->
+                <button id="authModalBtn" class="btn-auth" data-i18n="nav_auth">Kirish / Ro‘yxatdan o‘tish</button>
+
+                <!-- Mobil menyu tugmasi -->
+                <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO / HOME SECTION ================= -->
+    <section id="home" class="hero-section">
+        <div class="hero-content fade-in">
+            <span class="hero-tag" data-i18n="hero_tag">Yangi avlod texnologiyalari</span>
+            <h1 class="hero-title">iPhone 16 Pro Max</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">Titan korpus. A18 Pro chipi. Apple Intelligence bilan yaratilgan eng mukammal smartfon endi Asakada.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary" data-i18n="hero_btn_buy">Xarid qilish</a>
+                <a href="#location" class="btn btn-secondary" data-i18n="hero_btn_visit">Do‘konga tashrif</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper fade-in">
+            <img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQnBRZQhnpNwaBeaOaFyel4YUYINfVAOqpa8r61C-fJAHISbVhaAS3o4hsTwShCXkrYc4tG2Z93QDcznyoQC0Y9rO3mhnXS0l6nQ0BOQuKfz0TzNqeOl56JPeziFYy0PF_sYihmWg&usqp=CAc" alt="iPhone Pro Titanium" class="hero-img">
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+    <section id="products" class="products-section container">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="prod_title">Barcha Apple Mahsulotlari</h2>
+            <p class="section-desc" data-i18n="prod_desc">Original mahsulotlar, rasmiy kafolat va eng yaxshi narxlar.</p>
+        </div>
+
+        <!-- Qidiruv va Filtrlar -->
+        <div class="controls-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" data-i18n-placeholder="search_placeholder" placeholder="Mahsulot nomini qidiring (masalan: iPhone 16, MacBook Air)...">
+            </div>
+            <div class="products-stats">
+                <span id="showingCount">64</span> <span data-i18n="items_found">ta mahsulot topildi</span>
+            </div>
+        </div>
+
+        <!-- Kategoriya tugmalari -->
+        <div class="category-filters" id="categoryFilters">
+            <button class="filter-btn active" data-category="All" data-i18n="cat_all">Barchasi</button>
+            <button class="filter-btn" data-category="iPhone">iPhone</button>
+            <button class="filter-btn" data-category="MacBook">MacBook</button>
+            <button class="filter-btn" data-category="iPad">iPad</button>
+            <button class="filter-btn" data-category="Apple Watch">Apple Watch</button>
+            <button class="filter-btn" data-category="AirPods">AirPods</button>
+            <button class="filter-btn" data-category="iMac">iMac</button>
+            <button class="filter-btn" data-category="Mac mini">Mac mini</button>
+            <button class="filter-btn" data-category="Accessories" data-i18n="cat_acc">Aksessuarlar</button>
+        </div>
+
+        <!-- Mahsulotlar Grid -->
+        <div class="products-grid" id="productsGrid">
+            <!-- JavaScript orqali dinamik to'ldiriladi -->
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <span class="badge-pill" data-i18n="about_badge">Premium Tajriba</span>
+                    <h2 class="section-title" data-i18n="about_title">Nega aynan APPLE STORE?</h2>
+                    <p data-i18n="about_p1">Biz Andijon viloyati, Asaka tumanidagi mijozlarga Apple ekotizimining eng so‘nggi va original qurilmalarini taqdim etamiz. Har bir qurilma rasmiy IMEI ro‘yxatidan o‘tgan va 1 yillik kafolatga ega.</p>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4 data-i18n="feat_1_title">100% Original Mahsulot</h4>
+                                <p data-i18n="feat_1_desc">Barcha qurilmalar muhrlangan qutida va rasmiy seriya raqamiga ega.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-truck-fast"></i>
+                            <div>
+                                <h4 data-i18n="feat_2_title">Tezkor Yetkazib Berish</h4>
+                                <p data-i18n="feat_2_desc">Asaka va butun Andijon viloyati bo‘ylab xavfsiz yetkazib berish.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <h4 data-i18n="feat_3_title">Professional Konsultatsiya</h4>
+                                <p data-i18n="feat_3_desc">Mutaxassislarimiz sizga mos qurilmani tanlash va sozlashda yordam beradi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1000&q=85" alt="Apple Store Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LOCATION & GOOGLE MAPS SECTION ================= -->
+    <section id="location" class="location-section container">
+        <div class="section-header">
+            <h2 class="section-title" data-i18n="loc_title">Bizning Manzil</h2>
+            <p class="section-desc" data-i18n="loc_desc">Do‘konimizga tashrif buyuring va qurilmalarni jonli sinab ko‘ring.</p>
+        </div>
+
+        <div class="location-grid">
+            <div class="location-info-card">
+                <div class="store-badge">APPLE STORE — ASAKA</div>
+                <h3 data-i18n="loc_store_name">Asaka Filiali</h3>
+                
+                <div class="info-row">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong data-i18n="loc_address_label">Manzil:</strong>
+                        <p id="fullAddressText">Uzbekistan, Andijon viloyati, Asaka tumani, Globus Mall, -1-qavat.</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong data-i18n="loc_hours_label">Ish vaqti:</strong>
+                        <p data-i18n="loc_hours_val">Har kuni: 09:00 — 22:00 (Dam olish kunlarisiz)</p>
+                    </div>
+                </div>
+
+                <!-- Aniq koordinata yoki ichki mo'ljalni kiritish/tasdiqlash bloki -->
+                <div class="coord-config-box">
+                    <label for="customCoordInput" data-i18n="loc_coord_label">Aniq koordinata yoki qo‘shimcha mo‘ljal (ixtiyoriy):</label>
+                    <div class="coord-input-group">
+                        <input type="text" id="customCoordInput" placeholder="Masalan: 40.6415, 72.2386 yoki Globus Mall kirish B">
+                        <button id="updateMapBtn" class="btn btn-secondary btn-sm" data-i18n="loc_update_btn">Xaritada ko‘rsatish</button>
+                    </div>
+                    <small class="coord-note" data-i18n="loc_coord_note">* Globus Mall -1-qavatidagi aniq nuqtani belgilash uchun koordinatalarni kiritishingiz mumkin.</small>
+                </div>
+
+                <!-- Google Maps Navigatsiya Tugmasi -->
+                <div class="directions-actions">
+                    <a id="directionsBtn" href="https://www.google.com/maps/dir/?api=1&destination=Globus+Mall,+Asaka,+Andijan+Region,+Uzbekistan" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                        <i class="fas fa-directions"></i> <span data-i18n="loc_directions_btn">Google Maps orqali yo‘nalish olish (Directions)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Google Maps Xarita Konteyneri -->
+            <div class="map-wrapper">
+                <!-- Xaritada marker va do'kon nomi ko'rinishi uchun overlay + interaktiv Google Maps -->
+                <div class="map-marker-banner">
+                    <i class="fas fa-location-dot"></i>
+                    <span><strong>APPLE STORE</strong> — Globus Mall, -1-qavat</span>
+                </div>
+                <div id="googleMapContainer" class="google-map-frame">
+                    <iframe 
+                        id="gmapIframe"
+                        title="Apple Store Asaka Globus Mall"
+                        src="https://maps.google.com/maps?q=Globus%20Mall%2C%20Asaka%2C%20Andijan%20Region%2C%20Uzbekistan&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div class="map-zoom-controls">
+                    <button id="zoomInBtn" class="zoom-btn" title="Kattalashtirish (+)">+</button>
+                    <button id="zoomOutBtn" class="zoom-btn" title="Kichraytirish (-)">−</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="contact_title">Biz Bilan Bog‘laning</h2>
+                <p class="section-desc" data-i18n="contact_desc">Savollaringiz bormi? Bizga xabar yozing yoki qo‘ng‘iroq qiling.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-cards">
+                    <div class="c-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <h4 data-i18n="contact_phone">Telefon</h4>
+                        <p>+998 (90) 123-45-67</p>
+                    </div>
+                    <div class="c-card">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>info@applestore-asaka.uz</p>
+                    </div>
+                    <div class="c-card">
+                        <i class="fab fa-telegram-plane"></i>
+                        <h4>Telegram</h4>
+                        <p>@applestore_asaka</p>
+                    </div>
+                </div>
+                <form id="contactForm" class="contact-form">
+                    <input type="text" id="contactName" required data-i18n-placeholder="form_name" placeholder="Ismingiz">
+                    <input type="tel" id="contactPhone" required data-i18n-placeholder="form_phone" placeholder="Telefon raqamingiz (+998...)">
+                    <textarea id="contactMsg" rows="4" required data-i18n-placeholder="form_msg" placeholder="Xabaringizni yozing..."></textarea>
+                    <button type="submit" class="btn btn-primary" data-i18n="form_send">Xabar yuborish</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="brand-logo"><i class="fab fa-apple"></i> <span>APPLE STORE</span></div>
+                <p data-i18n="footer_desc">Uzbekistan, Andijon viloyati, Asaka tumani, Globus Mall, -1-qavat.</p>
+            </div>
+            <div class="footer-links">
+                <a href="#home" data-i18n="nav_home">Bosh sahifa</a>
+                <a href="#products" data-i18n="nav_products">Mahsulotlar</a>
+                <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+                <a href="#location" data-i18n="nav_location">Manzil</a>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 APPLE STORE Asaka. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS & DRAWERS ================= -->
+
+    <!-- 1. Mahsulot Batafsil Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content product-modal-content">
+            <button class="close-modal" id="closeProductModal">&times;</button>
+            <div class="modal-product-grid" id="modalProductBody">
+                <!-- JS orqali to'ldiriladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Shopping Cart (Savatcha) Drawer -->
+    <div id="cartDrawer" class="drawer">
+        <div class="drawer-header">
+            <h3 data-i18n="cart_title">Savatcha</h3>
+            <button class="close-modal" id="closeCartDrawer">&times;</button>
+        </div>
+        <div class="drawer-body" id="cartItemsContainer">
+            <!-- JS orqali to'ldiriladi -->
+        </div>
+        <div class="drawer-footer">
+            <div class="cart-total-row">
+                <span data-i18n="cart_total">Jami summa:</span>
+                <strong id="cartTotalPrice">$0</strong>
+            </div>
+            <button id="checkoutOpenBtn" class="btn btn-primary btn-full" data-i18n="cart_checkout">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <!-- 3. Checkout (Buyurtma berish) Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeCheckoutModal">&times;</button>
+            <h3 data-i18n="checkout_title">Buyurtmani rasmiylashtirish</h3>
+            <form id="checkoutForm" class="auth-form">
+                <div class="form-group">
+                    <label data-i18n="reg_fname">Ism</label>
+                    <input type="text" id="orderName" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="reg_phone">Telefon raqami</label>
+                    <input type="tel" id="orderPhone" placeholder="+998 90 123 45 67" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="checkout_delivery">Yetkazib berish turi</label>
+                    <select id="orderDelivery">
+                        <option value="pickup" data-i18n="del_pickup">Do‘kondan olib ketish (Globus Mall, -1-qavat)</option>
+                        <option value="courier" data-i18n="del_courier">Kuryer orqali yetkazib berish</option>
+                    </select>
+                </div>
+                <div class="form-group" id="deliveryAddressGroup" style="display: none;">
+                    <label data-i18n="checkout_addr">Yetkazib berish manzili</label>
+                    <input type="text" id="orderAddress" placeholder="Shahar/Tuman, ko‘cha, uy">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-i18n="checkout_confirm">Buyurtmani tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Login / Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal-content">
+            <button class="close-modal" id="closeAuthModal">&times;</button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login" data-i18n="tab_login">Kirish</button>
+                <button class="auth-tab" data-tab="register" data-i18n="tab_register">Ro‘yxatdan o‘tish</button>
+            </div>
+
+            <!-- Xabar va xatoliklar oynasi -->
+            <div id="authAlert" class="auth-alert" style="display: none;"></div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="reg_pass">Parol</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                        <button type="button" class="toggle-pass" data-target="loginPassword"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-i18n="btn_login">Tizimga kirish</button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label data-i18n="reg_fname">Ism</label>
+                        <input type="text" id="regFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="reg_lname">Familiya</label>
+                        <input type="text" id="regLastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required placeholder="user@example.com">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="reg_phone">Telefon raqami</label>
+                    <input type="tel" id="regPhone" required placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="reg_pass">Parol</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regPassword" required placeholder="Kamida 8 ta belgi">
+                        <button type="button" class="toggle-pass" data-target="regPassword"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="reg_confirm">Parolni tasdiqlash</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="regConfirmPassword" required placeholder="Parolni qayta kiriting">
+                        <button type="button" class="toggle-pass" data-target="regConfirmPassword"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-i18n="btn_register">Ro‘yxatdan o‘tish</button>
+            </form>
+
+            <div class="security-note">
+                <i class="fas fa-lock"></i>
+                <span data-i18n="security_note">Parollar brauzerda saqlanmaydi. Ma'lumotlar shifrlangan holda himoyalangan Backend API serverga yuboriladi.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirishnoma (Toast) -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Ixtiyoriy: Haqiqiy Google Maps JS API kalitingiz bo'lsa shu yerga qo'shishingiz mumkin -->
+    <!-- <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initGoogleMap" async defer></script> -->
+    <script src="script.js"></script>
+</body>
+</html>
